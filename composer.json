@@ -2,7 +2,5 @@
   "name": "drupal/language_switcher_popup",
   "type": "drupal-module",
   "description": "Shows a confirmation popup that search filters will be reset when users switch languages",
-  "require": {
-    "drupal/core": "^9 || ^10 || ^11"
-  }
+  "require": {}
 }
