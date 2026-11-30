@@ -12,7 +12,8 @@
 
   function showLanguageSwitchDialog(config, targetUrl) {
 
-    var dialogContent = $('<div></div>').html('<p>' + config.message + '</p>');
+    // The message is plain text: never parse it as HTML.
+    var dialogContent = $('<div></div>').append($('<p></p>').text(config.message));
 
     // Build the popup
     var dialog = Drupal.dialog(dialogContent[0], {
