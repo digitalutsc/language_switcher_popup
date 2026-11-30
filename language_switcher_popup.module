@@ -5,6 +5,7 @@
  * Language Switcher Popup module.
  */
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Url;
 
@@ -53,4 +54,14 @@ function language_switcher_popup_page_attachments(array &$attachments) {
   }
 
   $attachments["#attached"]["drupalSettings"]["languageSwitcherPopup"] = $settings;
+
+  // The settings depend on this module's config and on the site's languages,
+  // so pages cached with them must be invalidated when either changes.
+  $language_list_tags = \Drupal::entityTypeManager()
+    ->getDefinition("configurable_language")
+    ->getListCacheTags();
+  CacheableMetadata::createFromRenderArray($attachments)
+    ->addCacheableDependency($config)
+    ->addCacheTags($language_list_tags)
+    ->applyTo($attachments);
 }
