@@ -1,0 +1,24 @@
+# The settings are a flat list whose keys depend on the site's languages:
+# enable_popup, then message_<langcode>, confirm_<langcode> and
+# cancel_<langcode> for each language. Each key gets its type from its name.
+language_switcher_popup.settings:
+  type: sequence
+  label: 'Language Switcher Popup settings'
+  sequence:
+    type: language_switcher_popup.setting.[%key]
+
+language_switcher_popup.setting.enable_popup:
+  type: boolean
+  label: 'Enable Popup'
+
+language_switcher_popup.setting.langcode:
+  type: langcode
+  label: 'Language code'
+
+language_switcher_popup.setting._core:
+  type: _core_config_info
+
+# message_<langcode>, confirm_<langcode> and cancel_<langcode>.
+language_switcher_popup.setting.*:
+  type: string
+  label: 'Popup message or button text'
